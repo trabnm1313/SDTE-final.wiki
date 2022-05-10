@@ -67,11 +67,11 @@
 <tbody>
 <tr>
     <td>End Point</td>
-    <td>"/randomMenu"</td>
+    <td>"/read/getAll"</td>
   </tr>
   <tr>
     <td>Port</td>
-    <td>9494</td>
+    <td>3000</td>
   </tr>
   <tr>
     <td>Request</td>
@@ -79,7 +79,7 @@
   </tr>
   <tr>
     <td>Parameters</td>
-    <td>Filters ที่รับเข้ามา</td>
+    <td>-</td>
   </tr>
   <tr>
     <td>Response</td>
@@ -90,10 +90,7 @@
     <td>200 OK</td>
   </tr>
   <tr>
-    <td>400 Bad Request: หากไม่ได้รับ Parameter ที่ถูกต้อง</td>
-  </tr>
-  <tr>
-    <td>404 Not Found: หากไม่มีผลลัพธ์การค้นหา</td>
+    <td>400 Bad Request: เกิดปัญหาเกิดขึเน</td>
   </tr>
   <tr>
     <td>500 Internal Server Error: หาก Server backend เกิดข้อผิดพลาด</td>
@@ -101,6 +98,75 @@
 </tbody>
 </table>  
 
+<table>
+<tbody>
+<tr>
+    <td>End Point</td>
+    <td>"/read/getOne"</td>
+  </tr>
+  <tr>
+    <td>Port</td>
+    <td>3000</td>
+  </tr>
+  <tr>
+    <td>Request</td>
+    <td>GET</td>
+  </tr>
+  <tr>
+    <td>Parameters</td>
+    <td>{ fullName: <String> }</td>
+  </tr>
+  <tr>
+    <td>Response</td>
+    <td>JSON[Object]</td>
+  </tr>
+  <tr>
+    <td rowspan="4">Status Message<br></td>
+    <td>200 OK</td>
+  </tr>
+  <tr>
+    <td>400 Bad Request: เกิดปัญหาเกิดขึเน</td>
+  </tr>
+  <tr>
+    <td>500 Internal Server Error: หาก Server backend เกิดข้อผิดพลาด</td>
+  </tr>
+</tbody>
+</table>  
+
+<table>
+<tbody>
+<tr>
+    <td>End Point</td>
+    <td>"/create/createOne"</td>
+  </tr>
+  <tr>
+    <td>Port</td>
+    <td>3000</td>
+  </tr>
+  <tr>
+    <td>Request</td>
+    <td>GET</td>
+  </tr>
+  <tr>
+    <td>Parameters</td>
+    <td>{ fullName: <String>, age: <Integer>, telephone: <String>, address: <String> }</td>
+  </tr>
+  <tr>
+    <td>Response</td>
+    <td>JSON[Object]</td>
+  </tr>
+  <tr>
+    <td rowspan="4">Status Message<br></td>
+    <td>200 OK</td>
+  </tr>
+  <tr>
+    <td>400 Bad Request: เกิดปัญหาเกิดขึเน</td>
+  </tr>
+  <tr>
+    <td>500 Internal Server Error: หาก Server backend เกิดข้อผิดพลาด</td>
+  </tr>
+</tbody>
+</table>  
 ***
 
 > ### Database: MongoDB
@@ -109,29 +175,21 @@
 | Attributes | Datatype |
 | ------------- | ------------- |
 | ID | String (Auto generate) |
-| name | String |
-| description| String |
-| recipe | Object |
-| tags | Array[String] |
+| fullName | String |
+| age | Integer |
+| telephone | String |
+| address | String |
   
 ### Examples  
 
-* Collection: Menu   
+* Collection: DTAC   
 * Attributes: 
   * ID: a62efc05-373e-4308-a834-1d8940803a6a
-  * name: "ข้าวผัดหมู"
-  * description: "ข้าวที่นำไปผัดกับหมูใส่ซอสปรุงรสและเครื่องเขียง"
-  * recipe: {  
-      "Steps": ["เตรียมวัสถุดิบ", "นำข้าวลงไปผัด", "ใส่น้ำตาล และ น้ำปลา 2 ช้อนโต๊ะ", "ใส่หมู", ...]  
-      "Ingredient": Array [{
-      "item": "หมู", 
-      "value": 500g
-      },{
-      "item": "ข้าว"
-      "value": 100g
-      }]    
-    }
-* tags: ["ข้าว", "หมู", "ผัด", ...]
+  * fullName: "Thanatorn"
+  * age: 20
+  * telephone: "0631131331"
+  * address: "Ladkrabang"
+
 
 
 
