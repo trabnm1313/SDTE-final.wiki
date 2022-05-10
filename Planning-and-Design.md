@@ -1,5 +1,8 @@
 # Planning
 
+## Project Manager  
+Trello: https://trello.com/b/fynmhYgD/sdte
+
 ## Pages
   * index
   * checkQR
